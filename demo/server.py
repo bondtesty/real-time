@@ -1,6 +1,10 @@
 """Local sandbox, no OS actions. Optional OpenAI-compatible vision endpoint."""
 import argparse, json, os, pathlib, urllib.request, re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+try:
+    from .vision import observe
+except ImportError:
+    from vision import observe
 ROOT = pathlib.Path(__file__).resolve().parent
 
 def decide(payload, endpoint=None, model=None):
@@ -26,16 +30,19 @@ class Handler(BaseHTTPRequestHandler):
         data=json.dumps(payload).encode(); self.send_response(status); self.send_header('Content-Type','application/json'); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)
     def do_GET(self):
         if self.path=='/health': return self.send_json(200,{'backend':'vlm' if self.server.endpoint else 'mock'})
-        if self.path!='/': return self.send_json(404,{'error':'not found'})
-        data=(ROOT/'index.html').read_bytes(); self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)
+        if self.path not in ('/', '/vision'): return self.send_json(404,{'error':'not found'})
+        data=(ROOT/('vision.html' if self.path=='/vision' else 'index.html')).read_bytes(); self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)
     def do_POST(self):
-        if self.path!='/decide': return self.send_json(404,{'error':'not found'})
+        if self.path not in ('/decide','/observe'): return self.send_json(404,{'error':'not found'})
+        if self.headers.get('Content-Type','').split(';')[0] != 'application/json': return self.send_json(415,{'error':'expected application/json'})
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 0<size<=2_000_000: return self.send_json(400,{'error':'invalid size'})
             payload=json.loads(self.rfile.read(size))
+            if self.path=='/observe': return self.send_json(200,observe(payload,self.server.endpoint,self.server.model))
             if not isinstance(payload.get('command'),str) or not isinstance(payload.get('colors'),list) or not isinstance(payload.get('image'),str) or not payload['image'].startswith('data:image/png;base64,'): raise ValueError('Invalid observation')
             return self.send_json(200,decide(payload,self.server.endpoint,self.server.model))
+        except (ValueError, KeyError, TypeError) as exc: return self.send_json(400,{'error':str(exc)})
         except Exception as exc: return self.send_json(502,{'error':str(exc)})
 
 def main():

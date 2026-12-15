@@ -15,6 +15,9 @@ python demo/server.py --endpoint http://127.0.0.1:8000/v1 --model YOUR_SERVED_MO
 ```
 Optional VLLM_API_KEY. This is ordinary request-based inference, NOT native duplex. No GPU endpoint was available for validation.
 
+## Live vision demo (request-based baseline)
+Open http://127.0.0.1:8765/vision using the same server. Supports image upload, local video playback, browser screen sharing, and webcam capture. Choose 1/2/4 FPS, analyze a frame or start continuous analysis. The client bounds frame size, coalesces pending ticks, and rejects replies from cancelled capture sessions. No GPU required for mock; real inference needs a compatible vision endpoint. Screen/camera permission is explicit; use localhost or a secure browser context. Capture is local until analysis is requested; frames go to the configured inference endpoint. No real desktop actions or native duplex in this route.
+
 ## Native streaming probe
 ```sh
 python demo/stream_probe.py --model Qwen/Qwen3-4B-Instruct-2507 --chunk 64 --delay 0.2
