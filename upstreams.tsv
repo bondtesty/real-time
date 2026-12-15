@@ -1,0 +1,22 @@
+# name	url	role	verification
+vllm	https://github.com/vllm-project/vllm.git	streaming input and persistent inference	rechecked
+sglang	https://github.com/sgl-project/sglang.git	session inference	candidate
+vllm-omni	https://github.com/vllm-project/vllm-omni.git	duplex runtime	candidate
+OpenRealtime	https://github.com/bojieli/OpenRealtime.git	modality-agnostic realtime protocol and graph runtime	rechecked
+pipecat	https://github.com/pipecat-ai/pipecat.git	frame/event pipeline	candidate
+livekit-agents	https://github.com/livekit/agents.git	WebRTC and agent runtime	candidate
+Gander	https://github.com/Omni-Interaction-Gander/Omni-Interaction-Agent.git	multimodal interaction	candidate
+Realtime-Venus	https://github.com/inclusionAI/Realtime-Venus.git	multimodal harness	candidate
+AmphionLive	https://github.com/AmphionTeam/AmphionLive.git	full-duplex voice and Pi integration	rechecked
+MiniCPM-V	https://github.com/OpenBMB/MiniCPM-V.git	omni model	candidate
+Moshi	https://github.com/kyutai-labs/moshi.git	streaming audio	candidate
+Metronome	https://github.com/19PINE-AI/metronome.git	deadline scheduling	candidate
+Trainingfree-LLM-Orchestration	https://github.com/MAC-AutoML/Trainingfree-LLM-Orchestration.git	training-free orchestration	candidate
+Qwen-Live-Harness	https://github.com/QwenLM/Qwen-Live-Harness.git	multimodal harness	candidate
+qwen-audio-agent	https://github.com/QwenAudio/qwen-audio-agent.git	voice frontend	candidate
+AURA	https://github.com/aurateam2026/AURA.git	video streaming	candidate
+live-vlm-webui	https://github.com/NVIDIA-AI-IOT/live-vlm-webui.git	visual frontend	candidate
+pi-voice	https://github.com/iurysza/pi-voice.git	Pi voice extension	candidate
+pi-agent-computer-use	https://github.com/alexshpunt/pi-agent-computer-use.git	Pi desktop tools	candidate
+OpenComputer	https://github.com/andykr1k/OpenComputer.git	computer use	candidate
+pi-mono	https://github.com/badlogic/pi-mono.git	Pi agent harness	candidate
