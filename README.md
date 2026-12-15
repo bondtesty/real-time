@@ -2,7 +2,11 @@
 
 Can frozen pretrained LLM/VLM weights plus existing inference engines provide real-time multimodal interaction without additional training? Reuse, measure, then optimize. No claim of parity with Thinking Machines or OpenAI.
 
-## Run the sandbox demo
+## Preferred route: reuse upstream executables
+
+Start with [upstream-first setup](docs/upstream-first.md): NVIDIA Live VLM WebUI for visual interaction, official vLLM-Omni streaming video client for incremental prefill, and OpenRealtime's own companion for interaction orchestration. These are separate evaluation routes, not a mandatory stack. See [AGENTS.md](AGENTS.md) for the reuse-first development contract.
+
+## Reference baseline only: sandbox demo
 Python 3.10+, standard library only:
 ```sh
 python demo/server.py
@@ -15,7 +19,7 @@ python demo/server.py --endpoint http://127.0.0.1:8000/v1 --model YOUR_SERVED_MO
 ```
 Optional VLLM_API_KEY. This is ordinary request-based inference, NOT native duplex. No GPU endpoint was available for validation.
 
-## Live vision demo (request-based baseline)
+## Reference baseline only: live vision demo (request-based)
 Open http://127.0.0.1:8765/vision using the same server. Supports image upload, local video playback, browser screen sharing, and webcam capture. Choose 1/2/4 FPS, analyze a frame or start continuous analysis. The client bounds frame size, coalesces pending ticks, and rejects replies from cancelled capture sessions. No GPU required for mock; real inference needs a compatible vision endpoint. Screen/camera permission is explicit; use localhost or a secure browser context. Capture is local until analysis is requested; frames go to the configured inference endpoint. No real desktop actions or native duplex in this route.
 
 ## Native streaming probe
